@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   TOKENS & BASE
+   ========================================================= */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f4f6fb;
+  --fg: #0a0a0b;
+  --fg-soft: #4b4b55;
+  --border: rgba(10, 10, 20, 0.08);
+  --glass: rgba(255, 255, 255, 0.65);
+  --accent: #0a84ff;
+}
+
+.dark {
+  --bg: #050506;
+  --bg-soft: #0a0a0b;
+  --fg: #f5f7fb;
+  --fg-soft: #a1a1ac;
+  --border: rgba(255, 255, 255, 0.09);
+  --glass: rgba(16, 16, 20, 0.55);
+  --accent: #0a84ff;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: rgba(10, 132, 255, 0.28);
+  color: inherit;
+}
+
+/* Scrollbar minimale */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 140, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 140, 0.55);
+}
+
+/* =========================================================
+   COMPONENT UTILITIES
+   ========================================================= */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-electric-500/30 bg-electric-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-electric-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-electric-600 px-7 py-3.5 text-sm font-semibold text-white shadow-glow transition-all duration-300 hover:bg-electric-500 hover:shadow-glow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--glass)] px-7 py-3.5 text-sm font-semibold text-[var(--fg)] backdrop-blur-md transition-all duration-300 hover:border-electric-500/50 hover:-translate-y-0.5;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3.5 text-sm font-semibold text-black transition-all duration-300 hover:brightness-105 hover:-translate-y-0.5;
+  }
+
+  .card {
+    @apply rounded-3xl border border-[var(--border)] bg-[var(--glass)] p-7 backdrop-blur-md transition-all duration-500;
+  }
+
+  .section {
+    @apply relative py-24 sm:py-28 lg:py-36;
+  }
+
+  .heading {
+    @apply font-display text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+
+  .subtle {
+    color: var(--fg-soft);
+  }
+}
+
+/* Testo con gradiente elettrico */
+.text-gradient {
+  background: linear-gradient(120deg, #ffffff 0%, #9dc4ff 55%, #0a84ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root:not(.dark) .text-gradient {
+  background: linear-gradient(120deg, #0a0a0b 0%, #0047b3 55%, #0a84ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Effetto shimmer per divider/linee */
+.shimmer-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(10, 132, 255, 0.7),
+    transparent
+  );
+}
+
+/* Grain / vignette leggera sull'hero */
+.hero-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 80% at 50% 0%,
+    transparent 40%,
+    var(--bg) 100%
+  );
+  pointer-events: none;
+}
